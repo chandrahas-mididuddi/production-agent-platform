@@ -19,8 +19,11 @@ from langgraph.graph import StateGraph, START, END
 
 try:
     from langgraph.checkpoint.sqlite import SqliteSaver
-except ImportError:  # pragma: no cover - older langgraph
-    SqliteSaver = None  # type: ignore
+except ImportError:
+    try:
+        from langgraph.checkpoint.memory import MemorySaver as SqliteSaver  # fallback
+    except ImportError:
+        SqliteSaver = None  # type: ignore
 
 from .agents import MockLLMBackend, run_planner, run_reviewer, run_specialist
 from .config import AgentConfig
@@ -159,7 +162,10 @@ def build_platform_graph(
     if checkpointer is None and SqliteSaver is not None:
         db_path = config.checkpointing.get("path", "./checkpoints.db")
         conn = sqlite3.connect(db_path, check_same_thread=False)
-        checkpointer = SqliteSaver(conn)
+        try:
+            checkpointer = SqliteSaver(conn)
+        except TypeError:
+            checkpointer = SqliteSaver()
 
     return builder.compile(checkpointer=checkpointer)
 
