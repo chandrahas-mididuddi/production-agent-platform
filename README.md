@@ -1,7 +1,7 @@
 # Production Agent Platform
 
 
-> **Demo:** [DEMO.md](DEMO.md) · **Metrics:** [METRICS.md](METRICS.md) · ![Architecture](docs/architecture.svg)
+> **Live demo:** https://chandrahas-mididuddi.github.io/production-agent-platform/ · **Demo guide:** [DEMO.md](DEMO.md) · **Metrics:** [METRICS.md](METRICS.md) · ![Architecture](docs/architecture.svg)
 
 A **production-grade multi-agent orchestration platform** built on LangGraph. A supervisor classifies each task and routes it to specialist agents (planner, researcher, coder, reviewer), with **human-in-the-loop approval gates** for high-stakes actions, **SQLite checkpointing** for resumable workflows, **SSE streaming** for real-time UX, and **LangSmith tracing** for observability. All agent behavior is **config-driven via YAML** — add or retune agents without touching code.
 

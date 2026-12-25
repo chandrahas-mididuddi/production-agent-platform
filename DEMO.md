@@ -1,5 +1,9 @@
 # Live demo
 
+**https://chandrahas-mididuddi.github.io/production-agent-platform/** — interactive browser demo (synthetic data), deployed free on GitHub Pages from `docs/index.html`.
+
+# Live demo
+
 ![Architecture](docs/architecture.svg)
 
 ## Run locally (2 minutes)

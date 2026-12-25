@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production Agent Platform — Live Demo</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eefc}
+.wrap{max-width:920px;margin:0 auto;padding:32px 20px 56px}h1{font-size:34px;margin:0 0 8px}.sub{color:#a9b8d8;margin-bottom:20px}
+.badge{display:inline-block;background:#123524;color:#7ee2a8;padding:4px 10px;border-radius:999px;font-size:13px;margin-bottom:14px}
+.card{background:#131d33;border:1px solid #26365c;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;margin-bottom:8px;color:#c7d4f2}input{width:100%;padding:12px;border-radius:10px;border:1px solid #33497a;background:#0b1220;color:#fff;font-size:16px}
+button{margin-top:14px;background:#2f7bff;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+li{margin:8px 0;color:#5f7196}li.done{color:#7ee2a8}#result{display:none;background:#0f2a1c;border:1px solid #1f5c3a;padding:16px;border-radius:12px;margin-top:16px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{background:#131d33;border:1px solid #26365c;border-radius:14px;padding:16px}
+.metric b{display:block;font-size:20px;margin-top:6px}.metric span{color:#a9b8d8;font-size:14px}
+a{color:#7db3ff}img{max-width:100%;background:#fff;border-radius:12px;padding:8px}.note{color:#8ea3c9;font-size:14px;line-height:1.5}
+</style></head><body><div class="wrap">
+<div class="badge">● LIVE DEMO · synthetic data</div><h1>Production Agent Platform</h1><div class="sub">LangGraph supervisor · specialist agents · HITL gates · checkpointing · tracing</div>
+<div class="card"><label for="q">Task for the agent team</label><input id="q" value="Research retrieval trade-offs and draft a recommendation"><button id="run">Run agents</button>
+<ol id="steps"><li data-t="Supervisor classifies + routes task">Supervisor classifies + routes task</li><li data-t="Planner breaks work into steps">Planner breaks work into steps</li><li data-t="Researcher gathers evidence">Researcher gathers evidence</li><li data-t="Coder / writer drafts output">Coder / writer drafts output</li><li data-t="Reviewer checks quality">Reviewer checks quality</li><li data-t="HITL gate: approve before finalizing">HITL gate: approve before finalizing</li></ol><div id="result"></div></div>
+<div class="grid"><div class="metric"><span>Pattern</span><b>Supervisor + specialists</b></div><div class="metric"><span>Safety</span><b>HITL approval gates</b></div><div class="metric"><span>State</span><b>SQLite checkpointing</b></div><div class="metric"><span>UX</span><b>SSE streaming</b></div></div>
+<div class="card"><h2>Architecture</h2><img src="architecture.svg" alt="Architecture diagram">
+<p class="note">Personal portfolio project by Chandrahas Mididuddi. This browser demo uses synthetic data and simulates the pipeline in-page; production metrics above are from professional experience, not this demo. Full code, tests and a Streamlit version (<code>demo_app.py</code>) are in the repository.</p>
+<p><a href="https://github.com/chandrahas-mididuddi/production-agent-platform">View source on GitHub →</a></p></div>
+</div><script>
+const steps=[...document.querySelectorAll('#steps li')],res=document.getElementById('result');
+document.getElementById('run').onclick=()=>{steps.forEach(s=>s.classList.remove('done'));res.style.display='none';
+steps.forEach((s,i)=>setTimeout(()=>{s.classList.add('done');s.textContent='✓ '+s.dataset.t;
+if(i===steps.length-1){res.textContent="Result (synthetic demo): Draft completed by specialist agents, checkpoint saved, and paused at the human-approval gate before final delivery.";res.style.display='block';}},450*(i+1)));};
+</script></body></html>
